@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "jvdp.privacy",
+  "name": "Privacy Dots",
+  "version": "1.2.1",
+  "author": "jvdp",
+  "license": "MIT",
+  "description": "Bar indicators for detected microphone, camera, and screen use, with per-app microphone controls and local activity history.",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Privacy Dots",
+    "description": "A dot while the microphone, camera or screen is in use",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
