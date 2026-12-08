@@ -138,6 +138,18 @@ class AttributionTest(unittest.TestCase):
             self.assertEqual([a["name"] for a in watch.state()["mic"]], ["Direct mic"],
                              "unresolved Pulse source might be a monitor, not a confirmed microphone")
 
+    def test_paused_stream_without_a_source_keeps_the_microphone_observable(self):
+        # Asahi's speaker/mic safety filter keeps an idle, corked input stream
+        # linked to no source (index 0xffffffff); it records nothing.
+        listings = {"sources": [{"index": 1, "name": "mic"}], "clients": [],
+                    "source-outputs": [{"index": 70, "source": 0xffffffff, "corked": True, "mute": False,
+                                        "properties": {"node.name": "sgv2.mic.j716.in",
+                                                       "media.name": "MacBook Pro Microphone"}}]}
+        with patch.object(watch, "run_json", side_effect=lambda cmd, probe=None: listings[cmd[-1]]):
+            probe = watch.Probe()
+            self.assertEqual(list(watch.mic_streams(probe)), [])
+            self.assertTrue(probe.available)
+
     def test_camera_without_device_events_and_screen_without_compositor_are_partial(self):
         with patch.multiple(watch, run=lambda cmd: "[]", alsa_capture=lambda probe: [],
                             camera_holders=lambda probe: {}, casts=None, remote_apps=lambda probe: []):

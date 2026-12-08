@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "jvdp.privacy",
   "name": "Privacy Dots",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "author": "jvdp",
   "license": "MIT",
   "description": "Bar indicators for detected microphone, camera, and screen use, with per-app microphone controls and local activity history.",

@@ -328,6 +328,8 @@ def mic_streams(probe=None):
     sources, clients = indexed("sources"), indexed("clients")
     for o in run_json(["pactl", "-f", "json", "list", "source-outputs"], probe):
         props = mapping(o.get("properties"))
+        if o.get("corked"):
+            continue  # paused: not recording, whatever its source (an idle filter-chain input has none)
         source = sources.get(unsigned(o.get("source")))
         if source is None:
             missed(probe)  # can't distinguish a microphone from an output monitor
